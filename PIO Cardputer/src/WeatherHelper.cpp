@@ -1,5 +1,6 @@
 #include "WeatherHelper.h"
 #include "Config.h"
+#include <WiFi.h>
 #include <HTTPClient.h>
 #include <lvgl.h>
 #include "ui.h"
@@ -22,7 +23,9 @@ void weatherTask(void *pvParameters) {
 
 
 void fetchWeatherData() {
-    String url = String("https://api.weatherapi.com/v1/current.json?key=") + API_KEY + "&q=" + LOCATION;
+    String encodedLocation = String(LOCATION);
+    encodedLocation.replace(" ", "%20");
+    String url = String("https://api.weatherapi.com/v1/current.json?key=") + API_KEY + "&q=" + encodedLocation;
 
     HTTPClient http;
     http.begin(url);  // Specify the URL
