@@ -69,9 +69,13 @@ void fetchNTPTime() {
     if (WiFi.status() == WL_CONNECTED) {
         struct tm timeInfo;
         if (getLocalTime(&timeInfo)) {
-            // Format the time in HH:MM (12-hour format)
+            // Format the time in HH:MM (12-hour by default, or 24-hour when TIME_FORMAT_24H is 1)
             char timeString[6];
+#if TIME_FORMAT_24H
+            strftime(timeString, sizeof(timeString), "%H:%M", &timeInfo);  // %H for 24-hour format
+#else
             strftime(timeString, sizeof(timeString), "%I:%M %p", &timeInfo);  // %I for 12-hour format and %p for AM/PM
+#endif
 
             // Format the date in Day, Month Date, Year format
             char dateString[32];
